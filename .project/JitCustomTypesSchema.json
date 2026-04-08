@@ -1,0 +1,55 @@
+{
+  "exportedBy": null,
+  "bundleHash": null,
+  "version": "1.0.0.0",
+  "jitAssemblyCompilerCommands": [
+    {
+      "providerName": "TypedDataTable",
+      "typedDataTableDto": {
+        "id": 1,
+        "idRef": "UpdateFileFolderMetadataConnections`1_1",
+        "hash": "UpdateFileFolderMetadataConnections`1_1|DataRow|fXtdMUHB2seCmG3Kd3x0lFK6FGfZbP2ccx2xRScBzg",
+        "dataType": "System.Data.DataRow, System.Data.Common",
+        "columns": [
+          {
+            "columnName": "FileLeafRef",
+            "dataType": "System.Object, System.Private.CoreLib",
+            "name": "Name",
+            "category": "Simplified"
+          },
+          {
+            "columnName": "MediaServiceImageTags",
+            "dataType": "System.Object, System.Private.CoreLib",
+            "name": "Bildmarkierungen",
+            "category": "Simplified"
+          },
+          {
+            "columnName": "ContentType",
+            "dataType": "System.Object, System.Private.CoreLib",
+            "name": "Inhaltstyp",
+            "category": "Simplified"
+          },
+          {
+            "columnName": "Title",
+            "dataType": "System.String, System.Private.CoreLib",
+            "name": "Titel",
+            "category": "Simplified"
+          },
+          {
+            "columnName": "ID",
+            "dataType": "System.Object, System.Private.CoreLib",
+            "name": "ID",
+            "category": "Simplified"
+          }
+        ],
+        "rowExtensionProperties": [],
+        "nestedRowExtensionProperties": []
+      },
+      "entityAssemblyKey": {
+        "name": "Studio.Generated.TypedDataRow1",
+        "hash": "UpdateFileFolderMetadataConnections`1_1|DataRow|tg5wWhflI2fYM41MfNDqKNosHHyhIvuOT8WO0PqmTUQ",
+        "assemblyName": "Studio.Generated.TypedDataRow1"
+      }
+    }
+  ]
+}

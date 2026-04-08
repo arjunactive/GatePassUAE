@@ -1,0 +1,41 @@
+﻿{
+  "Version": "1.0",
+  "Metadata": [
+    {
+      "ApplicationType": "WindowsApplication",
+      "ExecutablePath": {
+        "Value": "cnia_tasreeh.exe",
+        "IsExpression": false
+      },
+      "Url": null,
+      "Arguments": null,
+      "Version": null
+    },
+    {
+      "ApplicationType": "WindowsApplication",
+      "ExecutablePath": {
+        "Value": "word.exe",
+        "IsExpression": false
+      },
+      "Url": null,
+      "Arguments": {
+        "Value": "in_Config(\"SaveLocation\").ToString.Replace(\"#SAPID#\",in_TransactionItem.SpecificContent(\"SAPID\").ToString.Trim) + in_Config(\"InformationSheet1Name\").ToString.Replace(\"#SAPID#\",in_TransactionItem.SpecificContent(\"SAPID\").ToString.Trim)",
+        "IsExpression": true
+      },
+      "Version": null
+    },
+    {
+      "ApplicationType": "WindowsApplication",
+      "ExecutablePath": {
+        "Value": "excel.exe",
+        "IsExpression": false
+      },
+      "Url": null,
+      "Arguments": {
+        "Value": "in_config(\"Masterfile_location\").ToString().Trim()",
+        "IsExpression": true
+      },
+      "Version": null
+    }
+  ]
+}

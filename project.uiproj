@@ -1,0 +1,6 @@
+{
+  "Name": "GatePassAutomationUAE",
+  "ProjectType": "Process",
+  "Description": "This process automates the processing of New, Renewal, Lost and Cancellation of gate pass.",
+  "MainFile": "Main.xaml"
+}

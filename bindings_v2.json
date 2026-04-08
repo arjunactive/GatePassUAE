@@ -1,0 +1,25 @@
+{
+  "version": "2.0",
+  "resources": [
+    {
+      "activityDisplayName": "Get Asset",
+      "activityId": "GetRobotAsset_1",
+      "resource": "asset",
+      "key": "KAE-RPA-PID-0005.UAE_ConfigLocation",
+      "id": "assetKAE-RPA-PID-0005.UAE_ConfigLocationKAE-RPA-PID-0005FalseUAE_ConfigLocationFalse",
+      "value": {
+        "folderPath": {
+          "defaultValue": "KAE-RPA-PID-0005",
+          "isExpression": false
+        },
+        "name": {
+          "defaultValue": "UAE_ConfigLocation",
+          "isExpression": false
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2"
+      }
+    }
+  ]
+}

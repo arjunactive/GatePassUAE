@@ -1,0 +1,1072 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="PreparePDF" this:PreparePDF.in_strSAPID="60100002" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sc="clr-namespace:System.ComponentModel;assembly=System.ComponentModel.TypeConverter" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:str="clr-namespace:System.Text.RegularExpressions;assembly=System.Text.RegularExpressions" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uma="clr-namespace:UiPath.MicrosoftOffice365.Activities;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umaf="clr-namespace:UiPath.MicrosoftOffice365.Activities.Files;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umafe="clr-namespace:UiPath.MicrosoftOffice365.Activities.Files.Enums;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umafm="clr-namespace:UiPath.MicrosoftOffice365.Activities.Files.Models;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umfm="clr-namespace:UiPath.MicrosoftOffice365.Files.Models;assembly=UiPath.MicrosoftOffice365" xmlns:upap="clr-namespace:UiPath.PDF.Activities.PDF;assembly=UiPath.PDF.Activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_dtLOA_Mapping" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_TransactionItem" Type="InArgument(ui:QueueItem)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="in_strSAPID" Type="InArgument(x:String)" />
+    <x:Property Name="in_TransactionType" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1217,5585</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>PreparePDF_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>UiPath.PDF.Activities.PDF</x:String>
+      <x:String>UiPath.PDF.Activities</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Files.Models</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Files.Enums</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Enums</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Enums</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Files.Models</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Shared.Activities.ConnectionService.Contracts</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Files</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Contracts</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Files.Contracts</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Numerics</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Word.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Word.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataRow1</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="PreparePDF" sap:VirtualizedContainerService.HintSize="1177.2,9749.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="s:String[]" Name="arrFileNames" />
+      <Variable x:TypeArguments="x:String" Name="finalLocationText" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="571.2,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Workflow Started: PreparePDF&quot;]" />
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="571.2,9386.4" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <TryCatch.Try>
+        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="569.6,9098.4" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="536,56.8" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+            <ui:CommentOut.Body>
+              <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="449.6,296" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="416,122.4" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[&quot;FROM: &quot;+in_Config(&quot;SaveLocation&quot;).ToString.Replace(&quot;#SAPID#&quot;,in_strSAPID.ToString) + in_Config(&quot;SaveFilename&quot;).ToString.Replace(&quot;#SAPID#&quot;,in_strSAPID.ToString)]" />
+                <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="MessageBox_2" Text="[&quot;TO: &quot;+in_Config(&quot;SaveLocation&quot;).ToString.Replace(&quot;#SAPID#&quot;,in_strSAPID.ToString) + in_Config(&quot;TempFileName&quot;).ToString.Replace(&quot;#SAPID#&quot;,in_strSAPID.ToString)]" />
+              </Sequence>
+            </ui:CommentOut.Body>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:CommentOut>
+          <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="536,56.8" sap2010:WorkflowViewState.IdRef="CommentOut_5">
+            <ui:CommentOut.Body>
+              <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="449.6,220" sap2010:WorkflowViewState.IdRef="Sequence_33">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <upap:ExtractPDFPageRange DisplayName="Extract PDF Page Range" FileName="[in_Config(&quot;SaveLocation&quot;).ToString.Replace(&quot;#SAPID#&quot;,in_strSAPID.ToString) + in_Config(&quot;SaveFilename&quot;).ToString.Replace(&quot;#SAPID#&quot;,in_strSAPID.ToString)]" sap:VirtualizedContainerService.HintSize="416,160" sap2010:WorkflowViewState.IdRef="ExtractPDFPageRange_1" OutputFileName="[in_Config(&quot;SaveLocation&quot;).ToString.Replace(&quot;#SAPID#&quot;,in_strSAPID.ToString) + in_Config(&quot;TempFileName&quot;).ToString.Replace(&quot;#SAPID#&quot;,in_strSAPID.ToString)]" Range="1" />
+              </Sequence>
+            </ui:CommentOut.Body>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:CommentOut>
+          <Sequence DisplayName="SAPID stamp to pdf" sap:VirtualizedContainerService.HintSize="536,3600" sap2010:WorkflowViewState.IdRef="Sequence_32">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:String" Name="basePdf" />
+              <Variable x:TypeArguments="x:String" Name="overlayPdf" />
+              <Variable x:TypeArguments="x:String" Name="finalPdf" />
+              <Variable x:TypeArguments="x:String" Name="fdfPath" />
+              <Variable x:TypeArguments="x:String" Name="overlayTemplatePdf" />
+              <Variable x:TypeArguments="x:String" Name="pdfText" />
+              <Variable x:TypeArguments="scg:IEnumerable(str:Match)" Name="contractMatches" />
+              <Variable x:TypeArguments="scg:IEnumerable(str:Match)" Name="loaMatches" />
+              <Variable x:TypeArguments="scg:List(x:String)" Name="loaList" />
+              <Variable x:TypeArguments="scg:List(x:String)" Name="missingLOA" />
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Assign sap:VirtualizedContainerService.HintSize="502.4,113.6" sap2010:WorkflowViewState.IdRef="Assign_7">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[overlayTemplatePdf]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">C:\Users\Arjun\Documents\uae\overlay.pdf</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign sap:VirtualizedContainerService.HintSize="502.4,113.6" sap2010:WorkflowViewState.IdRef="Assign_8">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[basePdf]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">C:\Users\Arjun\Documents\uae\60100001-CICPA.pdf</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign sap:VirtualizedContainerService.HintSize="502.4,113.6" sap2010:WorkflowViewState.IdRef="Assign_9">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[overlayPdf]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">C:\Users\Arjun\Documents\uae\SAP_Overlay.pdf</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign sap:VirtualizedContainerService.HintSize="502.4,113.6" sap2010:WorkflowViewState.IdRef="Assign_10">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[fdfPath]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">C:\Users\Arjun\Documents\uae\sapid.fdf</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign sap:VirtualizedContainerService.HintSize="502.4,113.6" sap2010:WorkflowViewState.IdRef="Assign_11">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[finalPdf]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">C:\Users\Arjun\Documents\uae\60100001-finalCICPA.pdf</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:ReadPDFText PreserveFormatting="{x:Null}" DisplayName="Read PDF Text" FileName="[basePdf]" sap:VirtualizedContainerService.HintSize="502.4,115.2" sap2010:WorkflowViewState.IdRef="ReadPDFText_1" Range="All" Text="[pdfText]" />
+            <ui:Matches FirstMatch="{x:Null}" DisplayName="Find Matching Patterns" sap:VirtualizedContainerService.HintSize="502.4,92" sap2010:WorkflowViewState.IdRef="Matches_1" Input="[pdfText]" IsBuilderTabModified="False" Pattern="Contracts[\s\S]*?Remarks" RegexOption="IgnoreCase, Compiled" Result="[contractMatches]" />
+            <ui:Matches FirstMatch="{x:Null}" DisplayName="Find Matching Patterns" sap:VirtualizedContainerService.HintSize="502.4,92" sap2010:WorkflowViewState.IdRef="Matches_2" Input="[contractMatches(0).Value]" IsBuilderTabModified="False" Pattern="\b\d{5,8}\b" RegexOption="IgnoreCase, Compiled" Result="[loaMatches]" />
+            <Assign sap:VirtualizedContainerService.HintSize="502.4,113.6" sap2010:WorkflowViewState.IdRef="Assign_12">
+              <Assign.To>
+                <OutArgument x:TypeArguments="scg:List(x:String)">[loaList]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="scg:List(x:String)">[loaMatches.Select(Function(x) x.Value).Distinct().ToList()]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign sap:VirtualizedContainerService.HintSize="502.4,115.2" sap2010:WorkflowViewState.IdRef="Assign_18">
+              <Assign.To>
+                <OutArgument x:TypeArguments="scg:List(x:String)">[loaList]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="scg:List(x:String)" xml:space="preserve">[New List(Of String) From {
+"458018",
+"457672",
+"458019",
+"458020"
+}]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="502.4,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;LOA Numbers: &quot; + String.Join(&quot;, &quot;, loaList)]" />
+            <If Condition="[in_dtLOA_Mapping Is Nothing]" sap:VirtualizedContainerService.HintSize="502.4,476" sap2010:WorkflowViewState.IdRef="If_12">
+              <If.Then>
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,248" sap2010:WorkflowViewState.IdRef="Sequence_36">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:InvokeCode ContinueOnError="{x:Null}" Code="in_dtLOA_Mapping = New DataTable()&#xD;&#xA;&#xD;&#xA;in_dtLOA_Mapping.Columns.Add(&quot;LOANumber&quot;)&#xD;&#xA;in_dtLOA_Mapping.Columns.Add(&quot;LocationName&quot;)&#xD;&#xA;&#xD;&#xA;in_dtLOA_Mapping.Rows.Add(&quot;458018&quot;, &quot;Shah Gas&quot;)&#xD;&#xA;in_dtLOA_Mapping.Rows.Add(&quot;457672&quot;, &quot;All GASCO Asab&quot;)&#xD;&#xA;in_dtLOA_Mapping.Rows.Add(&quot;458019&quot;, &quot;Borouge Tecnimont&quot;)&#xD;&#xA;in_dtLOA_Mapping.Rows.Add(&quot;458020&quot;, &quot;Borouge Target&quot;)&#xD;&#xA;" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="382.4,188" sap2010:WorkflowViewState.IdRef="InvokeCode_7">
+                    <ui:InvokeCode.Arguments>
+                      <InOutArgument x:TypeArguments="sd:DataTable" x:Key="in_dtLOA_Mapping">[in_dtLOA_Mapping]</InOutArgument>
+                    </ui:InvokeCode.Arguments>
+                  </ui:InvokeCode>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,89.6" sap2010:WorkflowViewState.IdRef="Sequence_37">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Sequence>
+              </If.Else>
+            </If>
+            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="502.4,275.2" sap2010:WorkflowViewState.IdRef="CommentOut_10">
+              <ui:CommentOut.Body>
+                <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="467.2,164.8" sap2010:WorkflowViewState.IdRef="Sequence_42">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Assign sap:VirtualizedContainerService.HintSize="433.6,104.8" sap2010:WorkflowViewState.IdRef="Assign_17">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="scg:List(x:String)">[missingLOA]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="scg:List(x:String)">[loaList.Where(Function(l) Not in_dtLOA_Mapping.AsEnumerable().Any(Function(r) r("LOANumber").ToString.Trim = l)).ToList()]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </ui:CommentOut.Body>
+            </ui:CommentOut>
+            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="502.4,615.2" sap2010:WorkflowViewState.IdRef="CommentOut_11">
+              <ui:CommentOut.Body>
+                <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="451.2,504.8" sap2010:WorkflowViewState.IdRef="Sequence_43">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <If Condition="[missingLOA.Count &gt; 0]" sap:VirtualizedContainerService.HintSize="417.6,444.8" sap2010:WorkflowViewState.IdRef="If_11">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,225.6" sap2010:WorkflowViewState.IdRef="Sequence_34">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382.4,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_5" Message="[&quot;No matching LOA number found: &quot; + String.Join(&quot;, &quot;, missingLOA)]" />
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,89.6" sap2010:WorkflowViewState.IdRef="Sequence_35">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                </Sequence>
+              </ui:CommentOut.Body>
+            </ui:CommentOut>
+            <Assign sap:VirtualizedContainerService.HintSize="502.4,115.2" sap2010:WorkflowViewState.IdRef="Assign_13">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[finalLocationText]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String" xml:space="preserve">[String.Join(vbCrLf,
+    in_dtLOA_Mapping.AsEnumerable().
+    Where(Function(r) loaList.Contains(r("LOANumber").ToString.Trim)).
+    Select(Function(r) r("LocationName").ToString.Trim).
+    Distinct()
+)]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="502.4,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Locations Found: &quot; + finalLocationText]" />
+            <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim fdfContent As String =&#xA;&quot;%FDF-1.2&quot; &amp; vbCrLf &amp;&#xA;&quot;1 0 obj&quot; &amp; vbCrLf &amp;&#xA;&quot;&lt;&lt; /FDF &lt;&lt; /Fields [&quot; &amp; vbCrLf &amp;&#xA;&quot;&lt;&lt; /T (SAPID) /V (&quot; &amp; sapId &amp; &quot;) &gt;&gt;&quot; &amp; vbCrLf &amp;&#xA;&quot;&lt;&lt; /T (LOCATION) /V (&quot; &amp; finalLocationText &amp; &quot;) &gt;&gt;&quot; &amp; vbCrLf &amp;&#xA;&quot;] &gt;&gt; &gt;&gt;&quot; &amp; vbCrLf &amp;&#xA;&quot;endobj&quot; &amp; vbCrLf &amp;&#xA;&quot;trailer&quot; &amp; vbCrLf &amp;&#xA;&quot;&lt;&lt; /Root 1 0 R &gt;&gt;&quot; &amp; vbCrLf &amp;&#xA;&quot;%%EOF&quot;&#xA;&#xA;System.IO.File.WriteAllText(&#xA;    fdfPath,&#xA;    fdfContent,&#xA;    System.Text.Encoding.ASCII&#xA;)" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="502.4,196.8" sap2010:WorkflowViewState.IdRef="InvokeCode_9">
+              <ui:InvokeCode.Arguments>
+                <InArgument x:TypeArguments="x:String" x:Key="fdfPath">[fdfPath]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="sapId">[in_strSAPID]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="finalLocationText">[finalLocationText]</InArgument>
+              </ui:InvokeCode.Arguments>
+            </ui:InvokeCode>
+            <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim pdftkPath As String = &quot;C:\Program Files (x86)\PDFtk Server\bin\pdftk.exe&quot;&#xA;&#xA;If Not System.IO.File.Exists(pdftkPath) Then&#xA;    Throw New Exception(&quot;pdftk.exe not found at: &quot; &amp; pdftkPath)&#xA;End If&#xA;&#xA;If Not System.IO.File.Exists(overlayTemplatePdf) Then&#xA;    Throw New Exception(&quot;Overlay PDF not found: &quot; &amp; overlayTemplatePdf)&#xA;End If&#xA;&#xA;If Not System.IO.File.Exists(fdfPath) Then&#xA;    Throw New Exception(&quot;FDF file not found: &quot; &amp; fdfPath)&#xA;End If&#xA;&#xA;Dim psi As New System.Diagnostics.ProcessStartInfo()&#xA;psi.FileName = pdftkPath&#xA;psi.Arguments =&#xA;    &quot;&quot;&quot;&quot; &amp; overlayTemplatePdf &amp; &quot;&quot;&quot; fill_form &quot;&quot;&quot; &amp; fdfPath &amp;&#xA;    &quot;&quot;&quot; output &quot;&quot;&quot; &amp; overlayPdf &amp; &quot;&quot;&quot; flatten&quot;&#xA;&#xA;psi.UseShellExecute = False&#xA;psi.CreateNoWindow = True&#xA;psi.RedirectStandardError = True&#xA;psi.RedirectStandardOutput = True&#xA;&#xA;Dim p = System.Diagnostics.Process.Start(psi)&#xA;&#xA;Dim stdErr As String = p.StandardError.ReadToEnd()&#xA;Dim stdOut As String = p.StandardOutput.ReadToEnd()&#xA;&#xA;p.WaitForExit()&#xA;&#xA;If p.ExitCode &lt;&gt; 0 Then&#xA;    Throw New Exception(&#xA;        &quot;pdftk fill_form failed.&quot; &amp; vbCrLf &amp;&#xA;        &quot;ExitCode: &quot; &amp; p.ExitCode &amp; vbCrLf &amp;&#xA;        &quot;STDERR: &quot; &amp; stdErr &amp; vbCrLf &amp;&#xA;        &quot;STDOUT: &quot; &amp; stdOut&#xA;    )&#xA;End If" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="502.4,196.8" sap2010:WorkflowViewState.IdRef="InvokeCode_10">
+              <ui:InvokeCode.Arguments>
+                <InArgument x:TypeArguments="x:String" x:Key="overlayTemplatePdf">[overlayTemplatePdf]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="fdfPath">[fdfPath]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="overlayPdf">[overlayPdf]</InArgument>
+              </ui:InvokeCode.Arguments>
+            </ui:InvokeCode>
+            <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim pdftkPath As String = &quot;C:\Program Files (x86)\PDFtk Server\bin\pdftk.exe&quot;&#xA;&#xA;Dim page1 As String = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(basePdf), &quot;page1.pdf&quot;)&#xA;Dim rest As String = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(basePdf), &quot;rest.pdf&quot;)&#xA;Dim stampedPage1 As String = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(basePdf), &quot;stamped_page1.pdf&quot;)&#xA;&#xA;Dim psi As New System.Diagnostics.ProcessStartInfo()&#xA;psi.FileName = pdftkPath&#xA;psi.UseShellExecute = False&#xA;psi.CreateNoWindow = True&#xA;&#xA;' STEP 1: Extract first page&#xA;psi.Arguments = &quot;&quot;&quot;&quot; &amp; basePdf &amp; &quot;&quot;&quot; cat 1 output &quot;&quot;&quot; &amp; page1 &amp; &quot;&quot;&quot;&quot;&#xA;System.Diagnostics.Process.Start(psi).WaitForExit()&#xA;&#xA;' STEP 2: Extract remaining pages&#xA;psi.Arguments = &quot;&quot;&quot;&quot; &amp; basePdf &amp; &quot;&quot;&quot; cat 2-end output &quot;&quot;&quot; &amp; rest &amp; &quot;&quot;&quot;&quot;&#xA;System.Diagnostics.Process.Start(psi).WaitForExit()&#xA;&#xA;' STEP 3: Stamp ONLY first page&#xA;psi.Arguments = &quot;&quot;&quot;&quot; &amp; page1 &amp; &quot;&quot;&quot; multistamp &quot;&quot;&quot; &amp; overlayPdf &amp; &quot;&quot;&quot; output &quot;&quot;&quot; &amp; stampedPage1 &amp; &quot;&quot;&quot;&quot;&#xA;System.Diagnostics.Process.Start(psi).WaitForExit()&#xA;&#xA;' STEP 4: Merge back&#xA;psi.Arguments = &quot;&quot;&quot;&quot; &amp; stampedPage1 &amp; &quot;&quot;&quot; &quot;&quot;&quot; &amp; rest &amp; &quot;&quot;&quot; cat output &quot;&quot;&quot; &amp; finalPdf &amp; &quot;&quot;&quot;&quot;&#xA;System.Diagnostics.Process.Start(psi).WaitForExit()" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="502.4,188" sap2010:WorkflowViewState.IdRef="InvokeCode_11">
+              <ui:InvokeCode.Arguments>
+                <InArgument x:TypeArguments="x:String" x:Key="basePdf">[basePdf]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="finalPdf">[finalPdf]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="overlayPdf">[overlayPdf]</InArgument>
+              </ui:InvokeCode.Arguments>
+            </ui:InvokeCode>
+          </Sequence>
+          <Delay Duration="00:00:10" sap:VirtualizedContainerService.HintSize="536,122.4" sap2010:WorkflowViewState.IdRef="Delay_1" />
+          <ui:IfElseIfV2 Condition="[in_TransactionType.Trim.ToLower = &quot;new&quot;]" DisplayName="Else If" sap:VirtualizedContainerService.HintSize="536,5202.4" sap2010:WorkflowViewState.IdRef="IfElseIfV2_1">
+            <ui:IfElseIfV2.Else>
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="502.4,2291.2" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <uma:Office365ApplicationScope ApplicationId="{x:Null}" ApplicationSecret="{x:Null}" BrowserItemFriendlyName="{x:Null}" BrowserItemFullPath="{x:Null}" BrowserItemId="{x:Null}" BrowserParentItemId="{x:Null}" BrowserRuntimeItemFriendlyName="{x:Null}" BrowserRuntimeItemFullPath="{x:Null}" BrowserRuntimeItemId="{x:Null}" BrowserRuntimeParentItemId="{x:Null}" CertificateAsBase64="{x:Null}" CertificatePassword="{x:Null}" ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" Connector="{x:Null}" ContinueOnError="{x:Null}" ImpersonatedUserEmailAddress="{x:Null}" ManualRuntimeItemFullPath="{x:Null}" Password="{x:Null}" SecureApplicationSecret="{x:Null}" SecurePassword="{x:Null}" TenantId="{x:Null}" Timeout="{x:Null}" Username="{x:Null}" Account="HaridasArj@MyKAEFER.com" AuthenticationType="InteractiveToken" ConfigLocation="PropertiesPanel" DisplayName="Microsoft 365 Scope" EmailAddress="HaridasArj@MyKAEFER.com" Environment="Global" sap:VirtualizedContainerService.HintSize="468.8,1600" sap2010:WorkflowViewState.IdRef="Office365ApplicationScope_4" OAuthApplication="UiPath" RuntimeItemInputMode="Browse" UseConnectionService="False">
+                  <uma:Office365ApplicationScope.AuthenticationScopes>
+                    <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
+                  </uma:Office365ApplicationScope.AuthenticationScopes>
+                  <uma:Office365ApplicationScope.Body>
+                    <ActivityAction x:TypeArguments="x:Object">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="x:Object" Name="ParentScope" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="451.2,1364.8" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                        <Sequence.Variables>
+                          <Variable x:TypeArguments="umfm:O365DriveLocalItem" Name="o365MasterFile" />
+                        </Sequence.Variables>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <If Condition="[in_TransactionItem.SpecificContent(&quot;EID&quot;) Is Nothing]" sap:VirtualizedContainerService.HintSize="417.6,624" sap2010:WorkflowViewState.IdRef="If_7">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,89.6" sap2010:WorkflowViewState.IdRef="Sequence_27">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,396" sap2010:WorkflowViewState.IdRef="Sequence_28">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <umaf:DownloadFileConnections BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" BrowserParentItemId="{x:Null}" ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" ItemIdBackup="{x:Reference __ReferenceID4}" ManualEntryDriveName="{x:Null}" ManualEntryItemFullPath="{x:Null}" ManualEntryItemId="{x:Null}" ManualEntryItemRelativePath="{x:Null}" ManualEntrySiteUrl="{x:Null}" Result="{x:Null}" AuthScopesInvalid="False" BrowserDriveName="Dokumente" BrowserSiteUrl="https://kaefer.sharepoint.com/teams/GatePassUAE/_layouts/15/Doc.aspx?sourcedoc=%7BF59267A2-A60B-4170-BB05-7A25047A951A%7D&amp;file=UAE_GatePassMasterData.xlsb&amp;action=default&amp;mobileredirect=true" ConvertToPdf="False" DisplayName="Download File" sap:VirtualizedContainerService.HintSize="382.4,122.4" sap2010:WorkflowViewState.IdRef="DownloadFileConnections_12" ItemSelectionMode="ItemUrl" ManualEntryItemUrl="[&quot;https://kaefer.sharepoint.com/:b:/r/teams/GatePassUAE/Freigegebene%20Dokumente/Gate%20Pass%20UAE/Emirates%20IDs/&quot;+in_Config(&quot;EIDFileName&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)]" NewResult="[o365MasterFile]" UseConnectionService="False">
+                                <umaf:DownloadFileConnections.DriveItemArgument>
+                                  <umafm:DriveItemArgument BrowserDriveId="{x:Null}" BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" BrowserParentDriveId="{x:Null}" BrowserParentDriveName="{x:Null}" BrowserParentItemFriendlyName="{x:Null}" BrowserParentItemId="{x:Null}" BrowserParentPath="{x:Null}" BrowserSpecificUrl="{x:Null}" ConnectionDescriptor="{x:Null}" FullPathHint="{x:Null}" Item="{x:Null}" ManualEntryDriveName="{x:Null}" ManualEntryItemFullPath="{x:Null}" ManualEntryItemId="{x:Null}" ManualEntryItemRelativePath="{x:Null}" ManualEntrySiteUrl="{x:Null}" BrowserDriveName="Dokumente" BrowserSiteUrl="https://kaefer.sharepoint.com/teams/GatePassUAE/_layouts/15/Doc.aspx?sourcedoc=%7BF59267A2-A60B-4170-BB05-7A25047A951A%7D&amp;file=UAE_GatePassMasterData.xlsb&amp;action=default&amp;mobileredirect=true" ConnectionKey="eyJBY2NvdW50IjoiSGFyaWRhc0FyakBNeUtBRUZFUi5jb20iLCJPQXV0aEFwcERhdGEiOnsiQXBwbGljYXRpb25JZCI6IiIsIlRlbmFudElkIjoiIn0sIkNsaWVudFNlY3JldCI6bnVsbCwiUGFzc3dvcmQiOm51bGwsIlVzZXJOYW1lIjoiSGFyaWRhc0FyakBNeUtBRUZFUi5jb20iLCJDZXJ0aWZpY2F0ZUFzQmFzZTY0IjpudWxsLCJDZXJ0aWZpY2F0ZVBhc3N3b3JkIjpudWxsLCJFbnZpcm9ubWVudCI6MSwiTW9kZSI6MCwiU2NvcGVzIjpbIlNpdGVzLlJlYWQuQWxsIl0sIlRpbWVvdXRNcyI6NjAwMDAsIkVtYWlsQWRkcmVzcyI6bnVsbCwiQ29ubmVjdGlvblNlcnZpY2VEYXRhIjp7IkNvbm5lY3Rpb25BY2NvdW50TmFtZSI6bnVsbCwiQ29ubmVjdGlvbklkIjpudWxsLCJDb25uZWN0b3IiOm51bGx9LCJTdG9yZUtleSI6Im9mZmljZTM2NS50b2tlbnMubXNhbGNhY2hlLmJpbjMifQ==" ItemSelectionMode="ItemUrl" ManualEntryItemUrl="[&quot;https://kaefer.sharepoint.com/:b:/r/teams/GatePassUAE/Freigegebene%20Dokumente/Gate%20Pass%20UAE/Emirates%20IDs/&quot;+in_Config(&quot;EIDFileName&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)]" ParentFullPathHint="">
+                                    <umafm:DriveItemArgument.ItemIdBackup>
+                                      <usau:BackupSlot x:TypeArguments="umafe:EDriveItemMode" x:Name="__ReferenceID4" StoredValue="ItemUrl">
+                                        <usau:BackupSlot.BackupValues>
+                                          <scg:List x:TypeArguments="x:Object" x:Key="Browse" Capacity="3">
+                                            <InArgument x:TypeArguments="x:String">015SONZPNCM6JPKC5GOBA3WBL2EUCHVFI2</InArgument>
+                                            <InArgument x:TypeArguments="x:String">UAE_GatePassMasterData.xlsb</InArgument>
+                                            <InArgument x:TypeArguments="x:String">b!Rnnfr4sfFEu2ywALf1X9d4csqJgi4Y1EjXfyF_pBY-Gs4IUa_cAhQrpL7C5Rh0b-</InArgument>
+                                          </scg:List>
+                                          <scg:List x:TypeArguments="x:Object" x:Key="ItemId" Capacity="3">
+                                            <x:Null />
+                                            <x:Null />
+                                            <x:Null />
+                                          </scg:List>
+                                        </usau:BackupSlot.BackupValues>
+                                      </usau:BackupSlot>
+                                    </umafm:DriveItemArgument.ItemIdBackup>
+                                  </umafm:DriveItemArgument>
+                                </umaf:DownloadFileConnections.DriveItemArgument>
+                              </umaf:DownloadFileConnections>
+                              <ui:CopyFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[in_Config(&quot;SaveLocation&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)+in_Config(&quot;EIDFileName&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)]" DisplayName="Copy File" sap:VirtualizedContainerService.HintSize="382.4,213.6" sap2010:WorkflowViewState.IdRef="CopyFile_10" Overwrite="True" Path="[o365MasterFile.LocalPath.ToString]" />
+                            </Sequence>
+                          </If.Else>
+                        </If>
+                        <umaf:DownloadFileConnections BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" BrowserParentItemId="{x:Null}" ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" ItemIdBackup="{x:Reference __ReferenceID5}" ManualEntryDriveName="{x:Null}" ManualEntryItemFullPath="{x:Null}" ManualEntryItemId="{x:Null}" ManualEntryItemRelativePath="{x:Null}" ManualEntrySiteUrl="{x:Null}" Result="{x:Null}" AuthScopesInvalid="False" BrowserDriveName="Dokumente" BrowserSiteUrl="https://kaefer.sharepoint.com/teams/GatePassUAE/_layouts/15/Doc.aspx?sourcedoc=%7BF59267A2-A60B-4170-BB05-7A25047A951A%7D&amp;file=UAE_GatePassMasterData.xlsb&amp;action=default&amp;mobileredirect=true" ConvertToPdf="False" DisplayName="Download File" sap:VirtualizedContainerService.HintSize="417.6,122.4" sap2010:WorkflowViewState.IdRef="DownloadFileConnections_7" ItemSelectionMode="ItemUrl" ManualEntryItemUrl="[&quot;https://kaefer.sharepoint.com/:b:/r/teams/GatePassUAE/Freigegebene%20Dokumente/Gate%20Pass%20UAE/Passports/&quot;+in_Config(&quot;PPVFileName&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)]" NewResult="[o365MasterFile]" UseConnectionService="False">
+                          <umaf:DownloadFileConnections.DriveItemArgument>
+                            <umafm:DriveItemArgument BrowserDriveId="{x:Null}" BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" BrowserParentDriveId="{x:Null}" BrowserParentDriveName="{x:Null}" BrowserParentItemFriendlyName="{x:Null}" BrowserParentItemId="{x:Null}" BrowserParentPath="{x:Null}" BrowserSpecificUrl="{x:Null}" ConnectionDescriptor="{x:Null}" FullPathHint="{x:Null}" Item="{x:Null}" ManualEntryDriveName="{x:Null}" ManualEntryItemFullPath="{x:Null}" ManualEntryItemId="{x:Null}" ManualEntryItemRelativePath="{x:Null}" ManualEntrySiteUrl="{x:Null}" BrowserDriveName="Dokumente" BrowserSiteUrl="https://kaefer.sharepoint.com/teams/GatePassUAE/_layouts/15/Doc.aspx?sourcedoc=%7BF59267A2-A60B-4170-BB05-7A25047A951A%7D&amp;file=UAE_GatePassMasterData.xlsb&amp;action=default&amp;mobileredirect=true" ConnectionKey="eyJBY2NvdW50IjoiSGFyaWRhc0FyakBNeUtBRUZFUi5jb20iLCJPQXV0aEFwcERhdGEiOnsiQXBwbGljYXRpb25JZCI6IiIsIlRlbmFudElkIjoiIn0sIkNsaWVudFNlY3JldCI6bnVsbCwiUGFzc3dvcmQiOm51bGwsIlVzZXJOYW1lIjoiSGFyaWRhc0FyakBNeUtBRUZFUi5jb20iLCJDZXJ0aWZpY2F0ZUFzQmFzZTY0IjpudWxsLCJDZXJ0aWZpY2F0ZVBhc3N3b3JkIjpudWxsLCJFbnZpcm9ubWVudCI6MSwiTW9kZSI6MCwiU2NvcGVzIjpbIlNpdGVzLlJlYWQuQWxsIl0sIlRpbWVvdXRNcyI6NjAwMDAsIkVtYWlsQWRkcmVzcyI6bnVsbCwiQ29ubmVjdGlvblNlcnZpY2VEYXRhIjp7IkNvbm5lY3Rpb25BY2NvdW50TmFtZSI6bnVsbCwiQ29ubmVjdGlvbklkIjpudWxsLCJDb25uZWN0b3IiOm51bGx9LCJTdG9yZUtleSI6Im9mZmljZTM2NS50b2tlbnMubXNhbGNhY2hlLmJpbjMifQ==" ItemSelectionMode="ItemUrl" ManualEntryItemUrl="[&quot;https://kaefer.sharepoint.com/:b:/r/teams/GatePassUAE/Freigegebene%20Dokumente/Gate%20Pass%20UAE/Passports/&quot;+in_Config(&quot;PPVFileName&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)]" ParentFullPathHint="">
+                              <umafm:DriveItemArgument.ItemIdBackup>
+                                <usau:BackupSlot x:TypeArguments="umafe:EDriveItemMode" x:Name="__ReferenceID5" StoredValue="ItemUrl">
+                                  <usau:BackupSlot.BackupValues>
+                                    <scg:List x:TypeArguments="x:Object" x:Key="Browse" Capacity="3">
+                                      <InArgument x:TypeArguments="x:String">015SONZPNCM6JPKC5GOBA3WBL2EUCHVFI2</InArgument>
+                                      <InArgument x:TypeArguments="x:String">UAE_GatePassMasterData.xlsb</InArgument>
+                                      <InArgument x:TypeArguments="x:String">b!Rnnfr4sfFEu2ywALf1X9d4csqJgi4Y1EjXfyF_pBY-Gs4IUa_cAhQrpL7C5Rh0b-</InArgument>
+                                    </scg:List>
+                                    <scg:List x:TypeArguments="x:Object" x:Key="ItemId" Capacity="3">
+                                      <x:Null />
+                                      <x:Null />
+                                      <x:Null />
+                                    </scg:List>
+                                  </usau:BackupSlot.BackupValues>
+                                </usau:BackupSlot>
+                              </umafm:DriveItemArgument.ItemIdBackup>
+                            </umafm:DriveItemArgument>
+                          </umaf:DownloadFileConnections.DriveItemArgument>
+                        </umaf:DownloadFileConnections>
+                        <ui:CopyFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[in_Config(&quot;SaveLocation&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)+in_Config(&quot;PPVFileName&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)]" DisplayName="Copy File" sap:VirtualizedContainerService.HintSize="417.6,222.4" sap2010:WorkflowViewState.IdRef="CopyFile_7" Overwrite="True" Path="[o365MasterFile.LocalPath.ToString]" />
+                        <umaf:DownloadFileConnections BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" BrowserParentItemId="{x:Null}" ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" ItemIdBackup="{x:Reference __ReferenceID6}" ManualEntryDriveName="{x:Null}" ManualEntryItemFullPath="{x:Null}" ManualEntryItemId="{x:Null}" ManualEntryItemRelativePath="{x:Null}" ManualEntrySiteUrl="{x:Null}" Result="{x:Null}" AuthScopesInvalid="False" BrowserDriveName="Dokumente" BrowserSiteUrl="https://kaefer.sharepoint.com/teams/GatePassUAE/_layouts/15/Doc.aspx?sourcedoc=%7BF59267A2-A60B-4170-BB05-7A25047A951A%7D&amp;file=UAE_GatePassMasterData.xlsb&amp;action=default&amp;mobileredirect=true" ConvertToPdf="False" DisplayName="Download File" sap:VirtualizedContainerService.HintSize="417.6,122.4" sap2010:WorkflowViewState.IdRef="DownloadFileConnections_8" ItemSelectionMode="ItemUrl" ManualEntryItemUrl="[&quot;https://kaefer.sharepoint.com/:b:/r/teams/GatePassUAE/Freigegebene%20Dokumente/Gate%20Pass%20UAE/CICPA%20Pass/&quot;+in_Config(&quot;GPFileName&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)]" NewResult="[o365MasterFile]" UseConnectionService="False">
+                          <umaf:DownloadFileConnections.DriveItemArgument>
+                            <umafm:DriveItemArgument BrowserDriveId="{x:Null}" BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" BrowserParentDriveId="{x:Null}" BrowserParentDriveName="{x:Null}" BrowserParentItemFriendlyName="{x:Null}" BrowserParentItemId="{x:Null}" BrowserParentPath="{x:Null}" BrowserSpecificUrl="{x:Null}" ConnectionDescriptor="{x:Null}" FullPathHint="{x:Null}" Item="{x:Null}" ManualEntryDriveName="{x:Null}" ManualEntryItemFullPath="{x:Null}" ManualEntryItemId="{x:Null}" ManualEntryItemRelativePath="{x:Null}" ManualEntrySiteUrl="{x:Null}" BrowserDriveName="Dokumente" BrowserSiteUrl="https://kaefer.sharepoint.com/teams/GatePassUAE/_layouts/15/Doc.aspx?sourcedoc=%7BF59267A2-A60B-4170-BB05-7A25047A951A%7D&amp;file=UAE_GatePassMasterData.xlsb&amp;action=default&amp;mobileredirect=true" ConnectionKey="eyJBY2NvdW50IjoiSGFyaWRhc0FyakBNeUtBRUZFUi5jb20iLCJPQXV0aEFwcERhdGEiOnsiQXBwbGljYXRpb25JZCI6IiIsIlRlbmFudElkIjoiIn0sIkNsaWVudFNlY3JldCI6bnVsbCwiUGFzc3dvcmQiOm51bGwsIlVzZXJOYW1lIjoiSGFyaWRhc0FyakBNeUtBRUZFUi5jb20iLCJDZXJ0aWZpY2F0ZUFzQmFzZTY0IjpudWxsLCJDZXJ0aWZpY2F0ZVBhc3N3b3JkIjpudWxsLCJFbnZpcm9ubWVudCI6MSwiTW9kZSI6MCwiU2NvcGVzIjpbIlNpdGVzLlJlYWQuQWxsIl0sIlRpbWVvdXRNcyI6NjAwMDAsIkVtYWlsQWRkcmVzcyI6bnVsbCwiQ29ubmVjdGlvblNlcnZpY2VEYXRhIjp7IkNvbm5lY3Rpb25BY2NvdW50TmFtZSI6bnVsbCwiQ29ubmVjdGlvbklkIjpudWxsLCJDb25uZWN0b3IiOm51bGx9LCJTdG9yZUtleSI6Im9mZmljZTM2NS50b2tlbnMubXNhbGNhY2hlLmJpbjMifQ==" ItemSelectionMode="ItemUrl" ManualEntryItemUrl="[&quot;https://kaefer.sharepoint.com/:b:/r/teams/GatePassUAE/Freigegebene%20Dokumente/Gate%20Pass%20UAE/CICPA%20Pass/&quot;+in_Config(&quot;GPFileName&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)]" ParentFullPathHint="">
+                              <umafm:DriveItemArgument.ItemIdBackup>
+                                <usau:BackupSlot x:TypeArguments="umafe:EDriveItemMode" x:Name="__ReferenceID6" StoredValue="ItemUrl">
+                                  <usau:BackupSlot.BackupValues>
+                                    <scg:List x:TypeArguments="x:Object" x:Key="Browse" Capacity="3">
+                                      <InArgument x:TypeArguments="x:String">015SONZPNCM6JPKC5GOBA3WBL2EUCHVFI2</InArgument>
+                                      <InArgument x:TypeArguments="x:String">UAE_GatePassMasterData.xlsb</InArgument>
+                                      <InArgument x:TypeArguments="x:String">b!Rnnfr4sfFEu2ywALf1X9d4csqJgi4Y1EjXfyF_pBY-Gs4IUa_cAhQrpL7C5Rh0b-</InArgument>
+                                    </scg:List>
+                                    <scg:List x:TypeArguments="x:Object" x:Key="ItemId" Capacity="3">
+                                      <x:Null />
+                                      <x:Null />
+                                      <x:Null />
+                                    </scg:List>
+                                  </usau:BackupSlot.BackupValues>
+                                </usau:BackupSlot>
+                              </umafm:DriveItemArgument.ItemIdBackup>
+                            </umafm:DriveItemArgument>
+                          </umaf:DownloadFileConnections.DriveItemArgument>
+                        </umaf:DownloadFileConnections>
+                        <ui:CopyFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[in_Config(&quot;SaveLocation&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)+in_Config(&quot;GPFileName&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)]" DisplayName="Copy File" sap:VirtualizedContainerService.HintSize="417.6,213.6" sap2010:WorkflowViewState.IdRef="CopyFile_8" Overwrite="True" Path="[o365MasterFile.LocalPath.ToString]" />
+                      </Sequence>
+                    </ActivityAction>
+                  </uma:Office365ApplicationScope.Body>
+                  <uma:Office365ApplicationScope.RuntimeItemFullPathBackup>
+                    <usau:BackupSlot x:TypeArguments="umafe:EDriveItemMode" StoredValue="{x:Null}">
+                      <usau:BackupSlot.BackupValues>
+                        <scg:Dictionary x:TypeArguments="umafe:EDriveItemMode, scg:List(x:Object)" />
+                      </usau:BackupSlot.BackupValues>
+                    </usau:BackupSlot>
+                  </uma:Office365ApplicationScope.RuntimeItemFullPathBackup>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </uma:Office365ApplicationScope>
+                <If Condition="[in_TransactionItem.SpecificContent(&quot;EID&quot;) Is Nothing]" sap:VirtualizedContainerService.HintSize="468.8,468" sap2010:WorkflowViewState.IdRef="If_8">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <If.Then>
+                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="467.2,164.8" sap2010:WorkflowViewState.IdRef="Sequence_29">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <Assign sap:VirtualizedContainerService.HintSize="433.6,104.8" sap2010:WorkflowViewState.IdRef="Assign_3">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="s:String[]">[arrFileNames]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="s:String[]">[New String(){in_Config("SaveLocation").ToString.Replace("#SAPID#",in_strSAPID.ToString) + in_Config("TempFileName").ToString.Replace("#SAPID#",in_strSAPID.ToString), in_Config("SaveLocation").ToString.Trim.Replace("#SAPID#",in_strSAPID.Trim)+in_Config("PPVFileName").ToString.Trim.Replace("#SAPID#",in_strSAPID.Trim), in_Config("SaveLocation").ToString.Trim.Replace("#SAPID#",in_strSAPID.Trim)+in_Config("GPFileName").ToString.Trim.Replace("#SAPID#",in_strSAPID.Trim)}]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                    </Sequence>
+                  </If.Then>
+                  <If.Else>
+                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="467.2,164.8" sap2010:WorkflowViewState.IdRef="Sequence_30">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <Assign sap:VirtualizedContainerService.HintSize="433.6,104.8" sap2010:WorkflowViewState.IdRef="Assign_6">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="s:String[]">[arrFileNames]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="s:String[]">[New String(){in_Config("SaveLocation").ToString.Replace("#SAPID#",in_strSAPID.ToString) + in_Config("TempFileName").ToString.Replace("#SAPID#",in_strSAPID.ToString), in_Config("SaveLocation").ToString.Trim.Replace("#SAPID#",in_strSAPID.Trim)+in_Config("PPVFileName").ToString.Trim.Replace("#SAPID#",in_strSAPID.Trim), in_Config("SaveLocation").ToString.Trim.Replace("#SAPID#",in_strSAPID.Trim)+in_Config("EIDFileName").ToString.Trim.Replace("#SAPID#",in_strSAPID.Trim), in_Config("SaveLocation").ToString.Trim.Replace("#SAPID#",in_strSAPID.Trim)+in_Config("GPFileName").ToString.Trim.Replace("#SAPID#",in_strSAPID.Trim)}]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                    </Sequence>
+                  </If.Else>
+                </If>
+                <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="468.8,56.8" sap2010:WorkflowViewState.IdRef="CommentOut_4">
+                  <ui:CommentOut.Body>
+                    <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="512,421" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each currentText" sap:VirtualizedContainerService.HintSize="450,333" sap2010:WorkflowViewState.IdRef="ForEach`1_3" Values="[arrFileNames]">
+                        <ui:ForEach.Body>
+                          <ActivityAction x:TypeArguments="x:String">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="x:String" Name="currentText" />
+                            </ActivityAction.Argument>
+                            <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="416,196" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="354,108" sap2010:WorkflowViewState.IdRef="MessageBox_5" Text="[currentText.Trim]" />
+                            </Sequence>
+                          </ActivityAction>
+                        </ui:ForEach.Body>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </ui:ForEach>
+                    </Sequence>
+                  </ui:CommentOut.Body>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:CommentOut>
+                <upap:JoinPDF DisplayName="Join PDF Files" FileList="[arrFileNames]" sap:VirtualizedContainerService.HintSize="468.8,106.4" sap2010:WorkflowViewState.IdRef="JoinPDF_5" OutputFileName="[in_Config(&quot;PrintFolderLocation&quot;).ToString.Trim.Replace&#x9;(&quot;#SAPID#&quot;, in_strSAPID)]" />
+              </Sequence>
+            </ui:IfElseIfV2.Else>
+            <ui:IfElseIfV2.ElseIfs>
+              <sc:BindingList x:TypeArguments="ui:IfElseIfBlock" AllowEdit="True" AllowNew="True" AllowRemove="True" RaiseListChangedEvents="True">
+                <ui:IfElseIfBlock BlockType="ElseIf" Condition="[in_TransactionType.Trim.ToLower = &quot;temp&quot;]" DisplayName="If else if block" sap2010:WorkflowViewState.IdRef="IfElseIfBlock_1">
+                  <ui:IfElseIfBlock.Then>
+                    <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="502.4,748" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <uma:Office365ApplicationScope ApplicationId="{x:Null}" ApplicationSecret="{x:Null}" BrowserItemFriendlyName="{x:Null}" BrowserItemFullPath="{x:Null}" BrowserItemId="{x:Null}" BrowserParentItemId="{x:Null}" BrowserRuntimeItemFriendlyName="{x:Null}" BrowserRuntimeItemFullPath="{x:Null}" BrowserRuntimeItemId="{x:Null}" BrowserRuntimeParentItemId="{x:Null}" CertificateAsBase64="{x:Null}" CertificatePassword="{x:Null}" ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" Connector="{x:Null}" ContinueOnError="{x:Null}" ImpersonatedUserEmailAddress="{x:Null}" ManualRuntimeItemFullPath="{x:Null}" Password="{x:Null}" SecureApplicationSecret="{x:Null}" SecurePassword="{x:Null}" TenantId="{x:Null}" Timeout="{x:Null}" Username="{x:Null}" Account="HaridasArj@MyKAEFER.com" AuthenticationType="InteractiveToken" ConfigLocation="PropertiesPanel" DisplayName="Microsoft 365 Scope" EmailAddress="HaridasArj@MyKAEFER.com" Environment="Global" sap:VirtualizedContainerService.HintSize="468.8,56.8" sap2010:WorkflowViewState.IdRef="Office365ApplicationScope_3" OAuthApplication="UiPath" RuntimeItemInputMode="Browse" UseConnectionService="False">
+                        <uma:Office365ApplicationScope.AuthenticationScopes>
+                          <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
+                        </uma:Office365ApplicationScope.AuthenticationScopes>
+                        <uma:Office365ApplicationScope.Body>
+                          <ActivityAction x:TypeArguments="x:Object">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="x:Object" Name="ParentScope" />
+                            </ActivityAction.Argument>
+                            <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="512,1047" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                              <Sequence.Variables>
+                                <Variable x:TypeArguments="umfm:O365DriveLocalItem" Name="o365MasterFile" />
+                              </Sequence.Variables>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <If Condition="[in_TransactionItem.SpecificContent(&quot;EID&quot;) Is Nothing]" sap:VirtualizedContainerService.HintSize="450,660" sap2010:WorkflowViewState.IdRef="If_5">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <If.Then>
+                                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,103" sap2010:WorkflowViewState.IdRef="Sequence_23">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                  </Sequence>
+                                </If.Then>
+                                <If.Else>
+                                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,387" sap2010:WorkflowViewState.IdRef="Sequence_24">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <umaf:DownloadFileConnections BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" BrowserParentItemId="{x:Null}" ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" ItemIdBackup="{x:Reference __ReferenceID2}" ManualEntryDriveName="{x:Null}" ManualEntryItemFullPath="{x:Null}" ManualEntryItemId="{x:Null}" ManualEntryItemRelativePath="{x:Null}" ManualEntrySiteUrl="{x:Null}" Result="{x:Null}" AuthScopesInvalid="False" BrowserDriveName="Dokumente" BrowserSiteUrl="https://kaefer.sharepoint.com/teams/GatePassUAE/_layouts/15/Doc.aspx?sourcedoc=%7BF59267A2-A60B-4170-BB05-7A25047A951A%7D&amp;file=UAE_GatePassMasterData.xlsb&amp;action=default&amp;mobileredirect=true" ConvertToPdf="False" DisplayName="Download File" sap:VirtualizedContainerService.HintSize="354,122" sap2010:WorkflowViewState.IdRef="DownloadFileConnections_10" ItemSelectionMode="ItemUrl" ManualEntryItemUrl="[&quot;https://kaefer.sharepoint.com/:b:/r/teams/GatePassUAE/Freigegebene%20Dokumente/Gate%20Pass%20UAE/Emirates%20IDs/&quot;+in_Config(&quot;EIDFileName&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)]" NewResult="[o365MasterFile]" UseConnectionService="False">
+                                      <umaf:DownloadFileConnections.DriveItemArgument>
+                                        <umafm:DriveItemArgument BrowserDriveId="{x:Null}" BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" BrowserParentDriveId="{x:Null}" BrowserParentDriveName="{x:Null}" BrowserParentItemFriendlyName="{x:Null}" BrowserParentItemId="{x:Null}" BrowserParentPath="{x:Null}" BrowserSpecificUrl="{x:Null}" ConnectionDescriptor="{x:Null}" FullPathHint="{x:Null}" Item="{x:Null}" ManualEntryDriveName="{x:Null}" ManualEntryItemFullPath="{x:Null}" ManualEntryItemId="{x:Null}" ManualEntryItemRelativePath="{x:Null}" ManualEntrySiteUrl="{x:Null}" BrowserDriveName="Dokumente" BrowserSiteUrl="https://kaefer.sharepoint.com/teams/GatePassUAE/_layouts/15/Doc.aspx?sourcedoc=%7BF59267A2-A60B-4170-BB05-7A25047A951A%7D&amp;file=UAE_GatePassMasterData.xlsb&amp;action=default&amp;mobileredirect=true" ConnectionKey="eyJBY2NvdW50IjoiUlBBS0FFQE15S0FFRkVSLmNvbSIsIk9BdXRoQXBwRGF0YSI6eyJBcHBsaWNhdGlvbklkIjoiIiwiVGVuYW50SWQiOiIifSwiQ2xpZW50U2VjcmV0IjpudWxsLCJQYXNzd29yZCI6bnVsbCwiVXNlck5hbWUiOiJSUEFLQUVATXlLQUVGRVIuY29tIiwiQ2VydGlmaWNhdGVBc0Jhc2U2NCI6bnVsbCwiQ2VydGlmaWNhdGVQYXNzd29yZCI6bnVsbCwiRW52aXJvbm1lbnQiOjEsIk1vZGUiOjAsIlNjb3BlcyI6WyJTaXRlcy5SZWFkLkFsbCJdLCJUaW1lb3V0TXMiOjYwMDAwLCJFbWFpbEFkZHJlc3MiOm51bGwsIkNvbm5lY3Rpb25TZXJ2aWNlRGF0YSI6eyJDb25uZWN0aW9uQWNjb3VudE5hbWUiOm51bGwsIkNvbm5lY3Rpb25JZCI6bnVsbCwiQ29ubmVjdG9yIjpudWxsfSwiU3RvcmVLZXkiOiJvZmZpY2UzNjUudG9rZW5zLm1zYWxjYWNoZS5iaW4zIn0=" ItemSelectionMode="ItemUrl" ManualEntryItemUrl="[&quot;https://kaefer.sharepoint.com/:b:/r/teams/GatePassUAE/Freigegebene%20Dokumente/Gate%20Pass%20UAE/Emirates%20IDs/&quot;+in_Config(&quot;EIDFileName&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)]" ParentFullPathHint="">
+                                          <umafm:DriveItemArgument.ItemIdBackup>
+                                            <usau:BackupSlot x:TypeArguments="umafe:EDriveItemMode" x:Name="__ReferenceID2" StoredValue="ItemUrl">
+                                              <usau:BackupSlot.BackupValues>
+                                                <scg:List x:TypeArguments="x:Object" x:Key="Browse" Capacity="3">
+                                                  <InArgument x:TypeArguments="x:String">015SONZPNCM6JPKC5GOBA3WBL2EUCHVFI2</InArgument>
+                                                  <InArgument x:TypeArguments="x:String">UAE_GatePassMasterData.xlsb</InArgument>
+                                                  <InArgument x:TypeArguments="x:String">b!Rnnfr4sfFEu2ywALf1X9d4csqJgi4Y1EjXfyF_pBY-Gs4IUa_cAhQrpL7C5Rh0b-</InArgument>
+                                                </scg:List>
+                                                <scg:List x:TypeArguments="x:Object" x:Key="ItemId" Capacity="3">
+                                                  <x:Null />
+                                                  <x:Null />
+                                                  <x:Null />
+                                                </scg:List>
+                                              </usau:BackupSlot.BackupValues>
+                                            </usau:BackupSlot>
+                                          </umafm:DriveItemArgument.ItemIdBackup>
+                                        </umafm:DriveItemArgument>
+                                      </umaf:DownloadFileConnections.DriveItemArgument>
+                                    </umaf:DownloadFileConnections>
+                                    <ui:CopyFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[in_Config(&quot;SaveLocation&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)+in_Config(&quot;EIDFileName&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)]" DisplayName="Copy File" sap:VirtualizedContainerService.HintSize="354,177" sap2010:WorkflowViewState.IdRef="CopyFile_9" Overwrite="True" Path="[o365MasterFile.LocalPath.ToString]" />
+                                  </Sequence>
+                                </If.Else>
+                              </If>
+                              <umaf:DownloadFileConnections BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" BrowserParentItemId="{x:Null}" ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" ItemIdBackup="{x:Reference __ReferenceID3}" ManualEntryDriveName="{x:Null}" ManualEntryItemFullPath="{x:Null}" ManualEntryItemId="{x:Null}" ManualEntryItemRelativePath="{x:Null}" ManualEntrySiteUrl="{x:Null}" Result="{x:Null}" AuthScopesInvalid="False" BrowserDriveName="Dokumente" BrowserSiteUrl="https://kaefer.sharepoint.com/teams/GatePassUAE/_layouts/15/Doc.aspx?sourcedoc=%7BF59267A2-A60B-4170-BB05-7A25047A951A%7D&amp;file=UAE_GatePassMasterData.xlsb&amp;action=default&amp;mobileredirect=true" ConvertToPdf="False" DisplayName="Download File" sap:VirtualizedContainerService.HintSize="450,122" sap2010:WorkflowViewState.IdRef="DownloadFileConnections_5" ItemSelectionMode="ItemUrl" ManualEntryItemUrl="[&quot;https://kaefer.sharepoint.com/:b:/r/teams/GatePassUAE/Freigegebene%20Dokumente/Gate%20Pass%20UAE/Passports/&quot;+in_Config(&quot;PPVFileName&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)]" NewResult="[o365MasterFile]" UseConnectionService="False">
+                                <umaf:DownloadFileConnections.DriveItemArgument>
+                                  <umafm:DriveItemArgument BrowserDriveId="{x:Null}" BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" BrowserParentDriveId="{x:Null}" BrowserParentDriveName="{x:Null}" BrowserParentItemFriendlyName="{x:Null}" BrowserParentItemId="{x:Null}" BrowserParentPath="{x:Null}" BrowserSpecificUrl="{x:Null}" ConnectionDescriptor="{x:Null}" FullPathHint="{x:Null}" Item="{x:Null}" ManualEntryDriveName="{x:Null}" ManualEntryItemFullPath="{x:Null}" ManualEntryItemId="{x:Null}" ManualEntryItemRelativePath="{x:Null}" ManualEntrySiteUrl="{x:Null}" BrowserDriveName="Dokumente" BrowserSiteUrl="https://kaefer.sharepoint.com/teams/GatePassUAE/_layouts/15/Doc.aspx?sourcedoc=%7BF59267A2-A60B-4170-BB05-7A25047A951A%7D&amp;file=UAE_GatePassMasterData.xlsb&amp;action=default&amp;mobileredirect=true" ConnectionKey="eyJBY2NvdW50IjoiS3VtYXJNb2hATXlLQUVGRVIuY29tIiwiT0F1dGhBcHBEYXRhIjp7IkFwcGxpY2F0aW9uSWQiOiIiLCJUZW5hbnRJZCI6IiJ9LCJDbGllbnRTZWNyZXQiOm51bGwsIlBhc3N3b3JkIjpudWxsLCJVc2VyTmFtZSI6Ikt1bWFyTW9oQE15S0FFRkVSLmNvbSIsIkNlcnRpZmljYXRlQXNCYXNlNjQiOm51bGwsIkNlcnRpZmljYXRlUGFzc3dvcmQiOm51bGwsIkVudmlyb25tZW50IjoxLCJNb2RlIjowLCJTY29wZXMiOlsiU2l0ZXMuUmVhZC5BbGwiXSwiVGltZW91dE1zIjo2MDAwMCwiRW1haWxBZGRyZXNzIjpudWxsLCJDb25uZWN0aW9uU2VydmljZURhdGEiOnsiQ29ubmVjdGlvbkFjY291bnROYW1lIjpudWxsLCJDb25uZWN0aW9uSWQiOm51bGwsIkNvbm5lY3RvciI6bnVsbH0sIlN0b3JlS2V5Ijoib2ZmaWNlMzY1LnRva2Vucy5tc2FsY2FjaGUuYmluMyJ9" ItemSelectionMode="ItemUrl" ManualEntryItemUrl="[&quot;https://kaefer.sharepoint.com/:b:/r/teams/GatePassUAE/Freigegebene%20Dokumente/Gate%20Pass%20UAE/Passports/&quot;+in_Config(&quot;PPVFileName&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)]" ParentFullPathHint="">
+                                    <umafm:DriveItemArgument.ItemIdBackup>
+                                      <usau:BackupSlot x:TypeArguments="umafe:EDriveItemMode" x:Name="__ReferenceID3" StoredValue="ItemUrl">
+                                        <usau:BackupSlot.BackupValues>
+                                          <scg:List x:TypeArguments="x:Object" x:Key="Browse" Capacity="3">
+                                            <InArgument x:TypeArguments="x:String">015SONZPNCM6JPKC5GOBA3WBL2EUCHVFI2</InArgument>
+                                            <InArgument x:TypeArguments="x:String">UAE_GatePassMasterData.xlsb</InArgument>
+                                            <InArgument x:TypeArguments="x:String">b!Rnnfr4sfFEu2ywALf1X9d4csqJgi4Y1EjXfyF_pBY-Gs4IUa_cAhQrpL7C5Rh0b-</InArgument>
+                                          </scg:List>
+                                          <scg:List x:TypeArguments="x:Object" x:Key="ItemId" Capacity="3">
+                                            <x:Null />
+                                            <x:Null />
+                                            <x:Null />
+                                          </scg:List>
+                                        </usau:BackupSlot.BackupValues>
+                                      </usau:BackupSlot>
+                                    </umafm:DriveItemArgument.ItemIdBackup>
+                                  </umafm:DriveItemArgument>
+                                </umaf:DownloadFileConnections.DriveItemArgument>
+                              </umaf:DownloadFileConnections>
+                              <ui:CopyFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[in_Config(&quot;SaveLocation&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)+in_Config(&quot;PPVFileName&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)]" DisplayName="Copy File" sap:VirtualizedContainerService.HintSize="450,177" sap2010:WorkflowViewState.IdRef="CopyFile_5" Overwrite="True" Path="[o365MasterFile.LocalPath.ToString]" />
+                            </Sequence>
+                          </ActivityAction>
+                        </uma:Office365ApplicationScope.Body>
+                        <uma:Office365ApplicationScope.RuntimeItemFullPathBackup>
+                          <usau:BackupSlot x:TypeArguments="umafe:EDriveItemMode" StoredValue="{x:Null}">
+                            <usau:BackupSlot.BackupValues>
+                              <scg:Dictionary x:TypeArguments="umafe:EDriveItemMode, scg:List(x:Object)" />
+                            </usau:BackupSlot.BackupValues>
+                          </usau:BackupSlot>
+                        </uma:Office365ApplicationScope.RuntimeItemFullPathBackup>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </uma:Office365ApplicationScope>
+                      <If Condition="[in_TransactionItem.SpecificContent(&quot;EID&quot;) Is Nothing]" sap:VirtualizedContainerService.HintSize="468.8,468" sap2010:WorkflowViewState.IdRef="If_6">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <If.Then>
+                          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="467.2,164.8" sap2010:WorkflowViewState.IdRef="Sequence_25">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <Assign sap:VirtualizedContainerService.HintSize="433.6,104.8" sap2010:WorkflowViewState.IdRef="Assign_5">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="s:String[]">[arrFileNames]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="s:String[]">[New String(){in_Config("SaveLocation").ToString.Replace("#SAPID#",in_strSAPID.ToString) + in_Config("TempFileName").ToString.Replace("#SAPID#",in_strSAPID.ToString), in_Config("SaveLocation").ToString.Trim.Replace("#SAPID#",in_strSAPID.Trim)+in_Config("PPVFileName").ToString.Trim.Replace("#SAPID#",in_strSAPID.Trim)}]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                          </Sequence>
+                        </If.Then>
+                        <If.Else>
+                          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="467.2,164.8" sap2010:WorkflowViewState.IdRef="Sequence_26">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <Assign sap:VirtualizedContainerService.HintSize="433.6,104.8" sap2010:WorkflowViewState.IdRef="Assign_2">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="s:String[]">[arrFileNames]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="s:String[]">[New String(){in_Config("SaveLocation").ToString.Replace("#SAPID#",in_strSAPID.ToString) + in_Config("TempFileName").ToString.Replace("#SAPID#",in_strSAPID.ToString), in_Config("SaveLocation").ToString.Trim.Replace("#SAPID#",in_strSAPID.Trim)+in_Config("PPVFileName").ToString.Trim.Replace("#SAPID#",in_strSAPID.Trim), in_Config("SaveLocation").ToString.Trim.Replace("#SAPID#",in_strSAPID.Trim)+in_Config("EIDFileName").ToString.Trim.Replace("#SAPID#",in_strSAPID.Trim)}]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                          </Sequence>
+                        </If.Else>
+                      </If>
+                      <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="468.8,56.8" sap2010:WorkflowViewState.IdRef="CommentOut_3">
+                        <ui:CommentOut.Body>
+                          <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="512,421" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each currentText" sap:VirtualizedContainerService.HintSize="450,333" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[arrFileNames]">
+                              <ui:ForEach.Body>
+                                <ActivityAction x:TypeArguments="x:String">
+                                  <ActivityAction.Argument>
+                                    <DelegateInArgument x:TypeArguments="x:String" Name="currentText" />
+                                  </ActivityAction.Argument>
+                                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="416,196" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="354,108" sap2010:WorkflowViewState.IdRef="MessageBox_4" Text="[currentText.Trim]" />
+                                  </Sequence>
+                                </ActivityAction>
+                              </ui:ForEach.Body>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </ui:ForEach>
+                          </Sequence>
+                        </ui:CommentOut.Body>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </ui:CommentOut>
+                      <upap:JoinPDF DisplayName="Join PDF Files" FileList="[arrFileNames]" sap:VirtualizedContainerService.HintSize="468.8,106.4" sap2010:WorkflowViewState.IdRef="JoinPDF_4" OutputFileName="[in_Config(&quot;PrintFolderLocation&quot;).ToString.Trim.Replace&#x9;(&quot;#SAPID#&quot;, in_strSAPID)]" />
+                    </Sequence>
+                  </ui:IfElseIfBlock.Then>
+                </ui:IfElseIfBlock>
+              </sc:BindingList>
+            </ui:IfElseIfV2.ElseIfs>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:IfElseIfV2.Then>
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="502.4,1946.4" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <uma:Office365ApplicationScope ApplicationId="{x:Null}" ApplicationSecret="{x:Null}" BrowserItemFriendlyName="{x:Null}" BrowserItemFullPath="{x:Null}" BrowserItemId="{x:Null}" BrowserParentItemId="{x:Null}" BrowserRuntimeItemFriendlyName="{x:Null}" BrowserRuntimeItemFullPath="{x:Null}" BrowserRuntimeItemId="{x:Null}" BrowserRuntimeParentItemId="{x:Null}" CertificateAsBase64="{x:Null}" CertificatePassword="{x:Null}" ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" Connector="{x:Null}" ContinueOnError="{x:Null}" ImpersonatedUserEmailAddress="{x:Null}" ManualRuntimeItemFullPath="{x:Null}" Password="{x:Null}" SecureApplicationSecret="{x:Null}" SecurePassword="{x:Null}" TenantId="{x:Null}" Timeout="{x:Null}" Username="{x:Null}" Account="HaridasArj@MyKAEFER.com" AuthenticationType="InteractiveToken" ConfigLocation="PropertiesPanel" DisplayName="Microsoft 365 Scope" EmailAddress="HaridasArj@MyKAEFER.com" Environment="Global" sap:VirtualizedContainerService.HintSize="468.8,1255.2" sap2010:WorkflowViewState.IdRef="Office365ApplicationScope_2" OAuthApplication="UiPath" RuntimeItemInputMode="Browse" UseConnectionService="False">
+                  <uma:Office365ApplicationScope.AuthenticationScopes>
+                    <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
+                  </uma:Office365ApplicationScope.AuthenticationScopes>
+                  <uma:Office365ApplicationScope.Body>
+                    <ActivityAction x:TypeArguments="x:Object">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="x:Object" Name="ParentScope" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="451.2,1020" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                        <Sequence.Variables>
+                          <Variable x:TypeArguments="umfm:O365DriveLocalItem" Name="o365MasterFile" />
+                        </Sequence.Variables>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <If Condition="[in_TransactionItem.SpecificContent(&quot;EID&quot;) Is Nothing]" sap:VirtualizedContainerService.HintSize="417.6,624" sap2010:WorkflowViewState.IdRef="If_1">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,89.6" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,396" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <umaf:DownloadFileConnections BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" BrowserParentItemId="{x:Null}" ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" ItemIdBackup="{x:Reference __ReferenceID0}" ManualEntryDriveName="{x:Null}" ManualEntryItemFullPath="{x:Null}" ManualEntryItemId="{x:Null}" ManualEntryItemRelativePath="{x:Null}" ManualEntrySiteUrl="{x:Null}" Result="{x:Null}" AuthScopesInvalid="False" BrowserDriveName="Dokumente" BrowserSiteUrl="https://kaefer.sharepoint.com/teams/GatePassUAE/_layouts/15/Doc.aspx?sourcedoc=%7BF59267A2-A60B-4170-BB05-7A25047A951A%7D&amp;file=UAE_GatePassMasterData.xlsb&amp;action=default&amp;mobileredirect=true" ConvertToPdf="False" DisplayName="Download File" sap:VirtualizedContainerService.HintSize="382.4,122.4" sap2010:WorkflowViewState.IdRef="DownloadFileConnections_2" ItemSelectionMode="ItemUrl" ManualEntryItemUrl="[&quot;https://kaefer.sharepoint.com/:b:/r/teams/GatePassUAE/Freigegebene%20Dokumente/Gate%20Pass%20UAE/Emirates%20IDs/&quot;+in_Config(&quot;EIDFileName&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)]" NewResult="[o365MasterFile]" UseConnectionService="False">
+                                <umaf:DownloadFileConnections.DriveItemArgument>
+                                  <umafm:DriveItemArgument BrowserDriveId="{x:Null}" BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" BrowserParentDriveId="{x:Null}" BrowserParentDriveName="{x:Null}" BrowserParentItemFriendlyName="{x:Null}" BrowserParentItemId="{x:Null}" BrowserParentPath="{x:Null}" BrowserSpecificUrl="{x:Null}" ConnectionDescriptor="{x:Null}" FullPathHint="{x:Null}" Item="{x:Null}" ManualEntryDriveName="{x:Null}" ManualEntryItemFullPath="{x:Null}" ManualEntryItemId="{x:Null}" ManualEntryItemRelativePath="{x:Null}" ManualEntrySiteUrl="{x:Null}" BrowserDriveName="Dokumente" BrowserSiteUrl="https://kaefer.sharepoint.com/teams/GatePassUAE/_layouts/15/Doc.aspx?sourcedoc=%7BF59267A2-A60B-4170-BB05-7A25047A951A%7D&amp;file=UAE_GatePassMasterData.xlsb&amp;action=default&amp;mobileredirect=true" ConnectionKey="eyJBY2NvdW50IjoiSGFyaWRhc0FyakBNeUtBRUZFUi5jb20iLCJPQXV0aEFwcERhdGEiOnsiQXBwbGljYXRpb25JZCI6IiIsIlRlbmFudElkIjoiIn0sIkNsaWVudFNlY3JldCI6bnVsbCwiUGFzc3dvcmQiOm51bGwsIlVzZXJOYW1lIjoiSGFyaWRhc0FyakBNeUtBRUZFUi5jb20iLCJDZXJ0aWZpY2F0ZUFzQmFzZTY0IjpudWxsLCJDZXJ0aWZpY2F0ZVBhc3N3b3JkIjpudWxsLCJFbnZpcm9ubWVudCI6MSwiTW9kZSI6MCwiU2NvcGVzIjpbIlNpdGVzLlJlYWQuQWxsIl0sIlRpbWVvdXRNcyI6NjAwMDAsIkVtYWlsQWRkcmVzcyI6bnVsbCwiQ29ubmVjdGlvblNlcnZpY2VEYXRhIjp7IkNvbm5lY3Rpb25BY2NvdW50TmFtZSI6bnVsbCwiQ29ubmVjdGlvbklkIjpudWxsLCJDb25uZWN0b3IiOm51bGx9LCJTdG9yZUtleSI6Im9mZmljZTM2NS50b2tlbnMubXNhbGNhY2hlLmJpbjMifQ==" ItemSelectionMode="ItemUrl" ManualEntryItemUrl="[&quot;https://kaefer.sharepoint.com/:b:/r/teams/GatePassUAE/Freigegebene%20Dokumente/Gate%20Pass%20UAE/Emirates%20IDs/&quot;+in_Config(&quot;EIDFileName&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)]" ParentFullPathHint="">
+                                    <umafm:DriveItemArgument.ItemIdBackup>
+                                      <usau:BackupSlot x:TypeArguments="umafe:EDriveItemMode" x:Name="__ReferenceID0" StoredValue="ItemUrl">
+                                        <usau:BackupSlot.BackupValues>
+                                          <scg:List x:TypeArguments="x:Object" x:Key="Browse" Capacity="3">
+                                            <InArgument x:TypeArguments="x:String">015SONZPNCM6JPKC5GOBA3WBL2EUCHVFI2</InArgument>
+                                            <InArgument x:TypeArguments="x:String">UAE_GatePassMasterData.xlsb</InArgument>
+                                            <InArgument x:TypeArguments="x:String">b!Rnnfr4sfFEu2ywALf1X9d4csqJgi4Y1EjXfyF_pBY-Gs4IUa_cAhQrpL7C5Rh0b-</InArgument>
+                                          </scg:List>
+                                          <scg:List x:TypeArguments="x:Object" x:Key="ItemId" Capacity="3">
+                                            <x:Null />
+                                            <x:Null />
+                                            <x:Null />
+                                          </scg:List>
+                                        </usau:BackupSlot.BackupValues>
+                                      </usau:BackupSlot>
+                                    </umafm:DriveItemArgument.ItemIdBackup>
+                                  </umafm:DriveItemArgument>
+                                </umaf:DownloadFileConnections.DriveItemArgument>
+                              </umaf:DownloadFileConnections>
+                              <ui:CopyFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[in_Config(&quot;SaveLocation&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)+in_Config(&quot;EIDFileName&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)]" DisplayName="Copy File" sap:VirtualizedContainerService.HintSize="382.4,213.6" sap2010:WorkflowViewState.IdRef="CopyFile_2" Overwrite="True" Path="[o365MasterFile.LocalPath.ToString]" />
+                            </Sequence>
+                          </If.Else>
+                        </If>
+                        <umaf:DownloadFileConnections BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" BrowserParentItemId="{x:Null}" ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" ItemIdBackup="{x:Reference __ReferenceID1}" ManualEntryDriveName="{x:Null}" ManualEntryItemFullPath="{x:Null}" ManualEntryItemId="{x:Null}" ManualEntryItemRelativePath="{x:Null}" ManualEntrySiteUrl="{x:Null}" Result="{x:Null}" AuthScopesInvalid="False" BrowserDriveName="Dokumente" BrowserSiteUrl="https://kaefer.sharepoint.com/teams/GatePassUAE/_layouts/15/Doc.aspx?sourcedoc=%7BF59267A2-A60B-4170-BB05-7A25047A951A%7D&amp;file=UAE_GatePassMasterData.xlsb&amp;action=default&amp;mobileredirect=true" ConvertToPdf="False" DisplayName="Download File" sap:VirtualizedContainerService.HintSize="417.6,122.4" sap2010:WorkflowViewState.IdRef="DownloadFileConnections_3" ItemSelectionMode="ItemUrl" ManualEntryItemUrl="[&quot;https://kaefer.sharepoint.com/:b:/r/teams/GatePassUAE/Freigegebene%20Dokumente/Gate%20Pass%20UAE/Passports/&quot;+in_Config(&quot;PPVFileName&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)]" NewResult="[o365MasterFile]" UseConnectionService="False">
+                          <umaf:DownloadFileConnections.DriveItemArgument>
+                            <umafm:DriveItemArgument BrowserDriveId="{x:Null}" BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" BrowserParentDriveId="{x:Null}" BrowserParentDriveName="{x:Null}" BrowserParentItemFriendlyName="{x:Null}" BrowserParentItemId="{x:Null}" BrowserParentPath="{x:Null}" BrowserSpecificUrl="{x:Null}" ConnectionDescriptor="{x:Null}" FullPathHint="{x:Null}" Item="{x:Null}" ManualEntryDriveName="{x:Null}" ManualEntryItemFullPath="{x:Null}" ManualEntryItemId="{x:Null}" ManualEntryItemRelativePath="{x:Null}" ManualEntrySiteUrl="{x:Null}" BrowserDriveName="Dokumente" BrowserSiteUrl="https://kaefer.sharepoint.com/teams/GatePassUAE/_layouts/15/Doc.aspx?sourcedoc=%7BF59267A2-A60B-4170-BB05-7A25047A951A%7D&amp;file=UAE_GatePassMasterData.xlsb&amp;action=default&amp;mobileredirect=true" ConnectionKey="eyJBY2NvdW50IjoiSGFyaWRhc0FyakBNeUtBRUZFUi5jb20iLCJPQXV0aEFwcERhdGEiOnsiQXBwbGljYXRpb25JZCI6IiIsIlRlbmFudElkIjoiIn0sIkNsaWVudFNlY3JldCI6bnVsbCwiUGFzc3dvcmQiOm51bGwsIlVzZXJOYW1lIjoiSGFyaWRhc0FyakBNeUtBRUZFUi5jb20iLCJDZXJ0aWZpY2F0ZUFzQmFzZTY0IjpudWxsLCJDZXJ0aWZpY2F0ZVBhc3N3b3JkIjpudWxsLCJFbnZpcm9ubWVudCI6MSwiTW9kZSI6MCwiU2NvcGVzIjpbIlNpdGVzLlJlYWQuQWxsIl0sIlRpbWVvdXRNcyI6NjAwMDAsIkVtYWlsQWRkcmVzcyI6bnVsbCwiQ29ubmVjdGlvblNlcnZpY2VEYXRhIjp7IkNvbm5lY3Rpb25BY2NvdW50TmFtZSI6bnVsbCwiQ29ubmVjdGlvbklkIjpudWxsLCJDb25uZWN0b3IiOm51bGx9LCJTdG9yZUtleSI6Im9mZmljZTM2NS50b2tlbnMubXNhbGNhY2hlLmJpbjMifQ==" ItemSelectionMode="ItemUrl" ManualEntryItemUrl="[&quot;https://kaefer.sharepoint.com/:b:/r/teams/GatePassUAE/Freigegebene%20Dokumente/Gate%20Pass%20UAE/Passports/&quot;+in_Config(&quot;PPVFileName&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)]" ParentFullPathHint="">
+                              <umafm:DriveItemArgument.ItemIdBackup>
+                                <usau:BackupSlot x:TypeArguments="umafe:EDriveItemMode" x:Name="__ReferenceID1" StoredValue="ItemUrl">
+                                  <usau:BackupSlot.BackupValues>
+                                    <scg:List x:TypeArguments="x:Object" x:Key="Browse" Capacity="3">
+                                      <InArgument x:TypeArguments="x:String">015SONZPNCM6JPKC5GOBA3WBL2EUCHVFI2</InArgument>
+                                      <InArgument x:TypeArguments="x:String">UAE_GatePassMasterData.xlsb</InArgument>
+                                      <InArgument x:TypeArguments="x:String">b!Rnnfr4sfFEu2ywALf1X9d4csqJgi4Y1EjXfyF_pBY-Gs4IUa_cAhQrpL7C5Rh0b-</InArgument>
+                                    </scg:List>
+                                    <scg:List x:TypeArguments="x:Object" x:Key="ItemId" Capacity="3">
+                                      <x:Null />
+                                      <x:Null />
+                                      <x:Null />
+                                    </scg:List>
+                                  </usau:BackupSlot.BackupValues>
+                                </usau:BackupSlot>
+                              </umafm:DriveItemArgument.ItemIdBackup>
+                            </umafm:DriveItemArgument>
+                          </umaf:DownloadFileConnections.DriveItemArgument>
+                        </umaf:DownloadFileConnections>
+                        <ui:CopyFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[in_Config(&quot;SaveLocation&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)+in_Config(&quot;PPVFileName&quot;).ToString.Trim.Replace(&quot;#SAPID#&quot;,in_strSAPID.Trim)]" DisplayName="Copy File" sap:VirtualizedContainerService.HintSize="417.6,213.6" sap2010:WorkflowViewState.IdRef="CopyFile_3" Overwrite="True" Path="[o365MasterFile.LocalPath.ToString]" />
+                      </Sequence>
+                    </ActivityAction>
+                  </uma:Office365ApplicationScope.Body>
+                  <uma:Office365ApplicationScope.RuntimeItemFullPathBackup>
+                    <usau:BackupSlot x:TypeArguments="umafe:EDriveItemMode" StoredValue="{x:Null}">
+                      <usau:BackupSlot.BackupValues>
+                        <scg:Dictionary x:TypeArguments="umafe:EDriveItemMode, scg:List(x:Object)" />
+                      </usau:BackupSlot.BackupValues>
+                    </usau:BackupSlot>
+                  </uma:Office365ApplicationScope.RuntimeItemFullPathBackup>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </uma:Office365ApplicationScope>
+                <If Condition="[in_TransactionItem.SpecificContent(&quot;EID&quot;) Is Nothing]" sap:VirtualizedContainerService.HintSize="468.8,468" sap2010:WorkflowViewState.IdRef="If_2">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <If.Then>
+                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="467.2,164.8" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <Assign sap:VirtualizedContainerService.HintSize="433.6,104.8" sap2010:WorkflowViewState.IdRef="Assign_4">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="s:String[]">[arrFileNames]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="s:String[]">[New String(){in_Config("SaveLocation").ToString.Replace("#SAPID#",in_strSAPID.ToString) + in_Config("TempFileName").ToString.Replace("#SAPID#",in_strSAPID.ToString), in_Config("SaveLocation").ToString.Trim.Replace("#SAPID#",in_strSAPID.Trim)+in_Config("PPVFileName").ToString.Trim.Replace("#SAPID#",in_strSAPID.Trim), in_Config("SaveLocation").ToString.trim.Replace("#SAPID#",in_strSAPID.ToString.Trim) + in_Config("InformationSheet1NamePDF").ToString.Trim.Replace("#SAPID#",in_strSAPID), in_Config("SaveLocation").ToString.trim.Replace("#SAPID#",in_strSAPID.ToString.Trim) + in_Config("InformationSheet2NamePDF").ToString.Trim.Replace("#SAPID#",in_strSAPID)}]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                    </Sequence>
+                  </If.Then>
+                  <If.Else>
+                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="467.2,164.8" sap2010:WorkflowViewState.IdRef="Sequence_22">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <Assign sap:VirtualizedContainerService.HintSize="433.6,104.8" sap2010:WorkflowViewState.IdRef="Assign_1">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="s:String[]">[arrFileNames]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="s:String[]">[New String(){in_Config("SaveLocation").ToString.Replace("#SAPID#",in_strSAPID.ToString) + in_Config("TempFileName").ToString.Replace("#SAPID#",in_strSAPID.ToString), in_Config("SaveLocation").ToString.Trim.Replace("#SAPID#",in_strSAPID.Trim)+in_Config("PPVFileName").ToString.Trim.Replace("#SAPID#",in_strSAPID.Trim), in_Config("SaveLocation").ToString.Trim.Replace("#SAPID#",in_strSAPID.Trim)+in_Config("EIDFileName").ToString.Trim.Replace("#SAPID#",in_strSAPID.Trim), in_Config("SaveLocation").ToString.trim.Replace("#SAPID#",in_strSAPID.ToString.Trim) + in_Config("InformationSheet1NamePDF").ToString.Trim.Replace("#SAPID#",in_strSAPID), in_Config("SaveLocation").ToString.trim.Replace("#SAPID#",in_strSAPID.ToString.Trim) + in_Config("InformationSheet2NamePDF").ToString.Trim.Replace("#SAPID#",in_strSAPID)}]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                    </Sequence>
+                  </If.Else>
+                </If>
+                <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="468.8,56.8" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+                  <ui:CommentOut.Body>
+                    <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="451.2,355.2" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each currentText" sap:VirtualizedContainerService.HintSize="417.6,295.2" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[arrFileNames]">
+                        <ui:ForEach.Body>
+                          <ActivityAction x:TypeArguments="x:String">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="x:String" Name="currentText" />
+                            </ActivityAction.Argument>
+                            <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="416,173.6" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="382.4,113.6" sap2010:WorkflowViewState.IdRef="MessageBox_3" Text="[currentText.Trim]" />
+                            </Sequence>
+                          </ActivityAction>
+                        </ui:ForEach.Body>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </ui:ForEach>
+                    </Sequence>
+                  </ui:CommentOut.Body>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:CommentOut>
+                <upap:JoinPDF DisplayName="Join PDF Files" FileList="[arrFileNames]" sap:VirtualizedContainerService.HintSize="468.8,106.4" sap2010:WorkflowViewState.IdRef="JoinPDF_2" OutputFileName="[in_Config(&quot;PrintFolderLocation&quot;).ToString.Trim.Replace&#x9;(&quot;#SAPID#&quot;, in_strSAPID)]" />
+              </Sequence>
+            </ui:IfElseIfV2.Then>
+          </ui:IfElseIfV2>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="596,22" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Rethrow sap:VirtualizedContainerService.HintSize="537.6,24.8" sap2010:WorkflowViewState.IdRef="Rethrow_1" />
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="537.6,89.6" sap2010:WorkflowViewState.IdRef="Sequence_31">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </TryCatch.Finally>
+    </TryCatch>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="571.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Workflow End: PreparePDF&quot;]" />
+  </Sequence>
+</Activity>

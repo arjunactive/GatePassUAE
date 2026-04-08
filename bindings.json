@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "resources": [
+    {
+      "resource": "asset",
+      "metadata": {
+        "folderPath": {
+          "defaultValue": "KAE-RPA-PID-0005",
+          "isExpression": false
+        },
+        "name": {
+          "defaultValue": "UAE_ConfigLocation",
+          "isExpression": false
+        },
+        "BindingsVersion": {
+          "defaultValue": "2.2",
+          "isExpression": false
+        }
+      }
+    }
+  ]
+}
